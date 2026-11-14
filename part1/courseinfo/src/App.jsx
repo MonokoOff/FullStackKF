@@ -5,14 +5,23 @@ import viteLogo from './assets/vite.svg'
 
 
 const App = () => {
-  const course = 'Half Stack application development'
-  const part1 = 'Fundamentals of React'
-  const exercises1 = 10
-  const part2 = 'Using props to pass data'
-  const exercises2 = 7
-  const part3 = 'State of a component'
-  const exercises3 = 14
-
+  const course = {
+    name: 'Half Stack application development',
+    parts: [
+      {
+        name: 'Fundamentals of React',
+        exercises: 10
+      },
+      {
+        name: 'Using props to pass data',
+        exercises: 7
+      },
+      {
+        name: 'State of a component',
+        exercises: 14
+      }
+    ]
+  }
 
   const Header = (course) => {
     return(
@@ -22,7 +31,7 @@ const App = () => {
     )
   }
 
-    const Content = (part) => {
+    const Content = (props) => {
 
           const Part = (SinglePart) => {
             return(
@@ -33,26 +42,27 @@ const App = () => {
           }
         return(
           <div>
-            <Part name={part.name1} exercises={part.exercise1}/>
-            <Part name={part.name2} exercises={part.exercise2}/>
-            <Part name={part.name3} exercises={part.exercise3}/>
+            <Part name={props.parts[0].name} exercises={props.parts[0].exercises}/>
+            <Part name={props.parts[1].name} exercises={props.parts[1].exercises}/>
+            <Part name={props.parts[2].name} exercises={props.parts[2].exercises}/>
           </div>
         )
     }
 
-  const Total = (total) =>{
+  const Total = (props) =>{
+    console.log(props.parts[0])
     return(
       <>
-      <p>Number of exercises {total.sum}</p>
+      <p>Number of exercises {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises}</p>
       </>
     )
   }
 
   return (
     <div>
-      <Header text={course}/>
-      <Content name1={part1} exercise1={exercises1} name2={part2} exercise2={exercises2} name3={part3} exercise3={exercises3}/>
-      <Total sum={exercises1 + exercises2 +exercises3}/>
+      <Header text={course.name}/>
+      <Content parts={course.parts}/>
+      <Total parts={course.parts}/>
     </div>
   )
 }
